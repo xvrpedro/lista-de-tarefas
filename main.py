@@ -109,34 +109,70 @@ class TarefaManager:
             print("\nNenhuma tarefa cadastrada.")
             return
 
-        id = input("\nDigite o ID da tarefa que deseja atualizar o status: ")
         tarefa_encontrada = None
-        for tarefa in self.tarefas:
-            if tarefa.id == id:
-                tarefa_encontrada = tarefa
+
+        while True:
+            id = input("\nDigite o ID da tarefa que deseja atualizar o status (ou 'sair' para cancelar): ")
+
+            if id.lower() == "sair":
+                print("\nOperação cancelada.")
+                return
+            for tarefa in self.tarefas:
+                if tarefa.id == id:
+                    tarefa_encontrada = tarefa
+                    break
+
+            if tarefa_encontrada:
                 break
             else:
                 print("\nTarefa não encontrada.")
-                return
 
         print(f"\nTarefa encontrada: {tarefa_encontrada.titulo}")
+
         status = input("\nEscolha o novo status da tarefa: [1] Pendente, [2] Em andamento, [3] Concluída: ")
-        if status in ["1", "2", "3"]:
-            if status == "1":
-                tarefa_encontrada.status = "Pendente"
-            elif status == "2":
-                tarefa_encontrada.status = "Em andamento"
-            else:
-                tarefa_encontrada.status = "Concluída"
-                tarefa_encontrada.data_conclusao = date.today().strftime("%d/%m/%Y")
 
-            print("\nStatus da tarefa atualizado com sucesso!")
-            return
+        while status not in ["1", "2", "3"]:
+            print("O status da tarefa deve ser 1, 2 ou 3. Por favor, digite novamente.")
+            status = input("\nEscolha o novo status da tarefa: [1] Pendente, [2] Em andamento, [3] Concluída: ")
+
+        if status == "1":
+            tarefa_encontrada.status = "Pendente"
+            tarefa_encontrada.data_conclusao = None
+        elif status == "2":
+            tarefa_encontrada.status = "Em andamento"
+            tarefa_encontrada.data_conclusao = None
         else:
-            while status not in ["1", "2", "3"]:
-                print("O status da tarefa deve ser 1, 2 ou 3. Por favor, digite novamente.")
-                status = input("\nEscolha o novo status da tarefa: [1] Pendente, [2] Em andamento, [3] Concluída: ")
+            tarefa_encontrada.status = "Concluída"
+            tarefa_encontrada.data_conclusao = date.today().strftime("%d/%m/%Y")
 
+        print("\nStatus da tarefa atualizado com sucesso!")
+
+    def remover_tarefa(self):
+        if not self.tarefas:
+            print("\nNenhuma tarefa cadastrada.")
+            return
+        
+        tarefa_encontrada = None
+        
+        while True:
+            id = input("\nDigite o ID da tarefa que deseja remover (ou 'sair' para cancelar): ")
+        
+            if id.lower() == "sair":
+                print("\nOperação cancelada.")
+                return
+            for tarefa in self.tarefas:
+                if tarefa.id == id:
+                    tarefa_encontrada = tarefa
+                    break
+        
+            if tarefa_encontrada:
+                break
+            else:
+                print("\nTarefa não encontrada.")
+
+        self.tarefas.remove(tarefa_encontrada)
+        print("\nTarefa removida com sucesso!")
+        
 class Menu:
     def __init__(self):
         self.tarefa_manager = TarefaManager()
@@ -160,6 +196,9 @@ class Menu:
 
             elif opcao == "3":
                 self.tarefa_manager.atualizar_status()
+
+            elif opcao == "4":
+                self.tarefa_manager.remover_tarefa()
 
 if __name__ == "__main__":
     menu = Menu()
