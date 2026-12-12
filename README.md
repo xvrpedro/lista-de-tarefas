@@ -2,16 +2,14 @@
 
 > 🚧 **Em desenvolvimento.** Projeto de estudo em Python, ainda incompleto.
 
-Programa de linha de comando para gerenciar uma lista de tarefas. As tarefas ficam salvas em um arquivo JSON, então continuam lá quando o programa é fechado e aberto de novo.
-
-Feito para praticar orientação a objetos (classes), manipulação de arquivos e JSON em Python.
+Programa de linha de comando para gerenciar uma lista de tarefas. Por enquanto as tarefas ficam só na memória e se perdem ao fechar; o próximo passo é salvar em JSON.
 
 ## O que o programa faz
 
-- [ ] Adicionar uma tarefa
-- [ ] Listar as tarefas (pendentes e concluídas)
-- [ ] Marcar uma tarefa como concluída
-- [ ] Remover uma tarefa
+- [X] Adicionar uma tarefa
+- [X] Listar as tarefas (pendentes e concluídas)
+- [X] Marcar uma tarefa como concluída
+- [X] Remover uma tarefa
 - [ ] Salvar as tarefas em `tarefas.json`
 - [ ] Carregar as tarefas salvas ao iniciar
 - [ ] Tratar erros básicos (arquivo inexistente, número inválido, título vazio)
@@ -30,9 +28,10 @@ python main.py
 
 ```
 lista-de-tarefas/
-├── main.py        # menu e loop principal
-├── tarefa.py      # classe Tarefa
-├── lista.py       # classe ListaDeTarefas (adicionar, listar, concluir, remover, salvar, carregar)
+├── main.py             # inicia o programa
+├── menu.py             # classe Menu (opções e loop principal)
+├── tarefa_manager.py   # classe TarefaManager (adicionar, listar, atualizar status, remover)
+├── tarefa.py           # classe Tarefa
 └── README.md
 ```
 
@@ -46,4 +45,4 @@ lista-de-tarefas/
 
 ## O que estou aprendendo
 
-Aprendendo POO e projeto atualmente em desenvolvimento...
+Aprendi a separar o código em classes e a validar a entrada antes de converter.
