@@ -172,7 +172,7 @@ class TarefaManager:
 
         self.tarefas.remove(tarefa_encontrada)
         print("\nTarefa removida com sucesso!")
-        
+
 class Menu:
     def __init__(self):
         self.tarefa_manager = TarefaManager()
@@ -199,6 +199,10 @@ class Menu:
 
             elif opcao == "4":
                 self.tarefa_manager.remover_tarefa()
+
+            elif opcao == "5":
+                print("\nSaindo do programa...")
+                break
 
 if __name__ == "__main__":
     menu = Menu()
